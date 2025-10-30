@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Todo List</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<div class="app">
+		<h1 class="app__title">나의 할일 목록</h1>
+		<div class="view-toggle" role="tablist" aria-label="보기 전환">
+			<button class="view-toggle__btn" data-view="list" aria-selected="true">리스트 보기</button>
+			<button class="view-toggle__btn" data-view="calendar" aria-selected="false">달력 보기</button>
+		</div>
+		<form id="todo-form" class="todo-form" autocomplete="off">
+			<input id="todo-input" class="todo-form__input" type="text" placeholder="할일을 입력하세요" />
+			<div class="date-field">
+				<input id="todo-date" class="todo-form__date" type="date" />
+				<button id="calendar-icon" type="button" class="date-field__icon" aria-label="달력 열기">
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+						<path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1zm12 8H5v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8zM6 9h12V7H6v2z"/>
+					</svg>
+				</button>
+			</div>
+			<button id="add-btn" class="todo-form__button" type="submit">추가</button>
+		</form>
+
+		<div id="list-view" class="view view--active">
+			<ul id="todo-list" class="todo-list"></ul>
+		</div>
+		<div id="calendar-view" class="view">
+			<div class="calendar">
+				<div class="calendar__header">
+					<button id="cal-prev" class="button">◀</button>
+					<h2 id="cal-title" class="calendar__title"></h2>
+					<button id="cal-next" class="button">▶</button>
+				</div>
+				<div class="calendar__weekdays" id="calendar-weekdays"></div>
+				<div class="calendar__grid" id="calendar-grid"></div>
+			</div>
+		</div>
+	</div>
+
+	<script type="module" src="app.js"></script>
+</body>
+</html>
+
